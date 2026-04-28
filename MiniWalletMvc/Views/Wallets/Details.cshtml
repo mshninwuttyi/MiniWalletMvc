@@ -1,0 +1,27 @@
+@model MiniWalletMvc.Database.AppDbContextModels.TblWallet
+
+@{
+    ViewData["Title"] = "Wallet Details";
+}
+
+<h1 class="h3 mb-4">Wallet Details</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Wallet ID</dt>
+    <dd class="col-sm-9">@Model.WalletId</dd>
+
+    <dt class="col-sm-3">Wallet User Name</dt>
+    <dd class="col-sm-9">@Model.WalletUserName</dd>
+
+    <dt class="col-sm-3">Full Name</dt>
+    <dd class="col-sm-9">@Model.FullName</dd>
+
+    <dt class="col-sm-3">Mobile No</dt>
+    <dd class="col-sm-9">@Model.MobileNo</dd>
+
+    <dt class="col-sm-3">Balance</dt>
+    <dd class="col-sm-9">@Model.Balance.ToString("N2")</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.WalletId" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

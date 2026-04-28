@@ -1,0 +1,34 @@
+@model MiniWalletMvc.Database.AppDbContextModels.TblWallet
+
+@{
+    ViewData["Title"] = "Delete Wallet";
+}
+
+<h1 class="h3 mb-4">Delete Wallet</h1>
+
+<div class="alert alert-warning">
+    Are you sure you want to delete this wallet?
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Wallet ID</dt>
+    <dd class="col-sm-9">@Model.WalletId</dd>
+
+    <dt class="col-sm-3">Wallet User Name</dt>
+    <dd class="col-sm-9">@Model.WalletUserName</dd>
+
+    <dt class="col-sm-3">Full Name</dt>
+    <dd class="col-sm-9">@Model.FullName</dd>
+
+    <dt class="col-sm-3">Mobile No</dt>
+    <dd class="col-sm-9">@Model.MobileNo</dd>
+
+    <dt class="col-sm-3">Balance</dt>
+    <dd class="col-sm-9">@Model.Balance.ToString("N2")</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="WalletId" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

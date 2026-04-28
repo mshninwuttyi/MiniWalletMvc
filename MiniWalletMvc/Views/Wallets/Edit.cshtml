@@ -1,0 +1,40 @@
+@model MiniWalletMvc.Database.AppDbContextModels.TblWallet
+
+@{
+    ViewData["Title"] = "Edit Wallet";
+}
+
+<h1 class="h3 mb-4">Edit Wallet</h1>
+
+<form asp-action="Edit" method="post" class="row g-3">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="WalletId" />
+    <div class="col-md-6">
+        <label asp-for="WalletUserName" class="form-label"></label>
+        <input asp-for="WalletUserName" class="form-control" />
+        <span asp-validation-for="WalletUserName" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="FullName" class="form-label"></label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="MobileNo" class="form-label"></label>
+        <input asp-for="MobileNo" class="form-control" />
+        <span asp-validation-for="MobileNo" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Balance" class="form-label"></label>
+        <input asp-for="Balance" class="form-control" />
+        <span asp-validation-for="Balance" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
